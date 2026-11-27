@@ -11,8 +11,6 @@
  *
  * WARNING: this script CLEARS the users, items and claims collections first.
  */
-require('dotenv').config();
-
 const fs = require('fs');
 const path = require('path');
 const mongoose = require('mongoose');

@@ -2,7 +2,13 @@
  * Central configuration object.
  * Everything that can change between machines lives in .env, never in the code.
  */
-require('dotenv').config();
+const path = require('path');
+
+// The .env file lives at the PROJECT ROOT (see .env.example). npm runs the backend
+// scripts with backend/ as the working directory, so dotenv is pointed at the root
+// explicitly. A backend/.env is also supported and takes precedence if you create one.
+require('dotenv').config({ path: path.resolve(__dirname, '..', '.env') });
+require('dotenv').config({ path: path.resolve(__dirname, '..', '..', '.env') });
 
 const parseList = (value, fallback = []) =>
   String(value || '')
