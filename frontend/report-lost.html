@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Report a lost item - Campus Lost &amp; Found</title>
+  <meta name="description" content="Report an item you lost on the Sai University campus. Add a photo and get smart matching alerts against found items." />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=1" />
+</head>
+<body data-report-type="lost">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="nav-wrap" id="site-header"></header>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m10 6 6 6-6 6"/></svg>
+          <span>Report lost item</span>
+        </nav>
+        <h1>Report a lost item</h1>
+        <p>Tell us what you lost and where. We will immediately check whether a matching found item has already been reported.</p>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="container" style="padding-top: 34px">
+        <div id="reportArea">
+          <div class="detail-layout" style="grid-template-columns: 1.6fr 1fr">
+            <!-- Form -->
+            <div class="card card-pad">
+              <div id="formAlert"></div>
+
+              <form id="reportForm" novalidate>
+                <div class="form-grid">
+                  <div class="field field-full">
+                    <label for="itemName">Item name <span class="req">*</span></label>
+                    <input class="input" id="itemName" name="itemName" type="text" maxlength="80" placeholder="e.g. Black leather wallet" required />
+                    <span class="field-error" data-error-for="itemName"></span>
+                  </div>
+
+                  <div class="field">
+                    <label for="category">Category <span class="req">*</span></label>
+                    <select class="select" id="category" name="category" required>
+                      <option value="">Select a category</option>
+                    </select>
+                    <span class="field-error" data-error-for="category"></span>
+                  </div>
+
+                  <div class="field">
+                    <label for="date">Date lost <span class="req">*</span></label>
+                    <input class="input" id="date" name="date" type="date" required />
+                    <span class="field-error" data-error-for="date"></span>
+                  </div>
+
+                  <div class="field field-full">
+                    <label for="description">Description <span class="req">*</span></label>
+                    <textarea class="textarea" id="description" name="description" maxlength="1000" placeholder="Describe the item: colour, brand, size, distinguishing marks and anything else that helps identify it." required></textarea>
+                    <span class="hint">Minimum 10 characters. Do not include private contact details.</span>
+                    <span class="field-error" data-error-for="description"></span>
+                  </div>
+
+                  <div class="field field-full">
+                    <label for="location">Location where it was lost <span class="req">*</span></label>
+                    <input class="input" id="location" name="location" type="text" list="campusLocations" maxlength="120" placeholder="e.g. Central Library, Main Canteen, Block B" required />
+                    <datalist id="campusLocations"></datalist>
+                    <span class="field-error" data-error-for="location"></span>
+                  </div>
+
+                  <div class="field field-full">
+                    <label for="additionalDetails">Additional identifying information</label>
+                    <textarea class="textarea" id="additionalDetails" name="additionalDetails" maxlength="500" placeholder="Optional: contents of a wallet, a sticker on the laptop, a scratch on the phone, a name written inside a book." style="min-height: 90px"></textarea>
+                    <span class="field-error" data-error-for="additionalDetails"></span>
+                  </div>
+
+                  <div class="field field-full">
+                    <label for="image">Photo (optional)</label>
+                    <div class="upload-zone" id="uploadZone">
+                      <input type="file" id="image" name="image" accept="image/png,image/jpeg,image/webp,image/gif" />
+                      <div class="upload-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+                      </div>
+                      <strong>Click to upload or drag an image here</strong>
+                      <small>JPG, PNG, WEBP or GIF &middot; maximum 5 MB</small>
+                    </div>
+                    <div class="upload-preview" id="uploadPreview">
+                      <img id="previewImage" alt="Preview of the selected photo" />
+                      <div class="upload-preview-bar">
+                        <span id="previewName">image.jpg</span>
+                        <button class="btn btn-ghost btn-sm" id="removeImage" type="button">Remove</button>
+                      </div>
+                    </div>
+                    <span class="field-error" data-error-for="image"></span>
+                  </div>
+                </div>
+
+                <div class="form-actions">
+                  <button class="btn" id="submitBtn" type="submit">Submit lost item report</button>
+                  <a class="btn btn-ghost" href="browse.html">Cancel</a>
+                </div>
+              </form>
+            </div>
+
+            <!-- Tips -->
+            <aside class="list-stack" style="gap: 18px">
+              <div class="card card-pad">
+                <h3 style="font-size: 1rem">Tips for a strong report</h3>
+                <ul class="text-muted" style="font-size: 0.88rem; padding-left: 18px; display: grid; gap: 10px; list-style: disc">
+                  <li>Be specific in the title - "Black Samsung Galaxy A54" beats "phone".</li>
+                  <li>Choose the closest campus location so matches are accurate.</li>
+                  <li>Add identifying details only you would know. They help verify a claim later.</li>
+                  <li>A photo doubles the chance of a match.</li>
+                </ul>
+              </div>
+
+              <div class="card card-pad" style="background: var(--purple-50); border-color: var(--purple-200)">
+                <div class="inline-flex" style="color: var(--purple-700); font-weight: 700; font-size: 0.9rem; margin-bottom: 8px">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>
+                  Smart matching
+                </div>
+                <p class="text-muted" style="font-size: 0.86rem; margin: 0">
+                  As soon as you submit, the portal compares your report with every active found item using category,
+                  name, location and description keywords, then shows you possible matches.
+                </p>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+  <script type="module" src="js/pages/report.js?v=1"></script>
+</body>
+</html>

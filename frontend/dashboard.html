@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My dashboard - Campus Lost &amp; Found</title>
+  <meta name="description" content="Manage your lost and found reports, track your claims and review claims on items you found." />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=1" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="nav-wrap" id="site-header"></header>
+
+  <main id="main">
+    <section class="page-head" style="padding: 40px 0 76px">
+      <div class="container">
+        <div class="dash-head" style="margin-bottom: 0">
+          <div class="dash-user">
+            <span class="avatar avatar-lg" id="dashAvatar">ST</span>
+            <div>
+              <h1 id="dashGreeting" style="color: #fff">Welcome back</h1>
+              <p id="dashSubtitle" style="color: rgba(255, 255, 255, 0.78)">Loading your activity...</p>
+            </div>
+          </div>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap">
+            <a class="btn btn-light" href="report-lost.html">Report lost item</a>
+            <a class="btn" href="report-found.html">Report found item</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" style="margin-top: -52px; padding-bottom: 60px">
+      <!-- Statistics -->
+      <div class="stats-grid mb-3">
+        <article class="stat-card">
+          <div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div>
+          <div class="stat-value" id="myLostCount">0</div>
+          <div class="stat-label">My lost items</div>
+        </article>
+        <article class="stat-card is-blue">
+          <div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M7 20V9l5-5 5 5v11"/><path d="M10 20v-5h4v5"/></svg></div>
+          <div class="stat-value" id="myFoundCount">0</div>
+          <div class="stat-label">My found items</div>
+        </article>
+        <article class="stat-card is-rose">
+          <div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div>
+          <div class="stat-value" id="pendingClaimCount">0</div>
+          <div class="stat-label">Pending claims</div>
+        </article>
+        <article class="stat-card is-green">
+          <div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.5 2.5L16 9.5"/></svg></div>
+          <div class="stat-value" id="approvedClaimCount">0</div>
+          <div class="stat-label">Approved claims</div>
+        </article>
+      </div>
+
+      <!-- Tabs -->
+      <div class="flex-between mb-2">
+        <div class="tabs" role="tablist" aria-label="Dashboard sections">
+          <button class="tab is-active" role="tab" aria-selected="true" data-tab="reports" type="button">My reports</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab="claims" type="button">My claims</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab="account" type="button">Account details</button>
+        </div>
+        <span class="text-muted" style="font-size: 0.82rem" id="lastUpdated"></span>
+      </div>
+
+      <!-- My reports -->
+      <div class="tab-panel is-active" id="panel-reports" role="tabpanel">
+        <div class="panel-head">
+          <h2>Lost items I reported</h2>
+          <a class="btn btn-outline btn-sm" href="report-lost.html">Add lost item</a>
+        </div>
+        <div class="list-stack" id="myLostList">
+          <div class="skeleton" style="height: 96px"></div>
+          <div class="skeleton" style="height: 96px"></div>
+        </div>
+
+        <div class="panel-head">
+          <h2>Found items I reported</h2>
+          <a class="btn btn-outline btn-sm" href="report-found.html">Add found item</a>
+        </div>
+        <div class="list-stack" id="myFoundList">
+          <div class="skeleton" style="height: 96px"></div>
+        </div>
+      </div>
+
+      <!-- My claims -->
+      <div class="tab-panel" id="panel-claims" role="tabpanel">
+        <div class="panel-head">
+          <h2>Claims I submitted</h2>
+          <a class="btn btn-outline btn-sm" href="browse.html?type=found">Find a found item</a>
+        </div>
+        <div class="list-stack" id="myClaimsList">
+          <div class="skeleton" style="height: 96px"></div>
+        </div>
+      </div>
+
+      <!-- Account -->
+      <div class="tab-panel" id="panel-account" role="tabpanel">
+        <div class="panel-head">
+          <h2>Account details</h2>
+        </div>
+        <div class="card account-card" id="accountCard">
+          <span class="avatar avatar-lg" id="accountAvatar">ST</span>
+          <div>
+            <div class="account-list" id="accountList"></div>
+            <div class="form-actions">
+              <button class="btn btn-outline" id="logoutDashboard" type="button">Log out of this device</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+  <script type="module" src="js/pages/dashboard.js?v=1"></script>
+</body>
+</html>

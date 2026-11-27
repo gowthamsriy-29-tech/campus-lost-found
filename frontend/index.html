@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Campus Lost &amp; Found - Sai University</title>
+  <meta name="description" content="Report lost items, browse found items and recover your belongings on the Sai University campus. A student-run lost and found portal." />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=1" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="nav-wrap" id="site-header"></header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-eyebrow"><span class="dot"></span>Sai University &middot; Campus community</span>
+          <h1>Lost Something?<br /><span class="accent">Let&rsquo;s Find It Together.</span></h1>
+          <p class="lead">
+            Campus Lost &amp; Found is the official student portal for reporting lost belongings,
+            posting items you have found and claiming what is yours. One search connects the
+            whole campus.
+          </p>
+
+          <form class="hero-search" id="heroSearch" role="search" aria-label="Search lost and found items">
+            <span class="field-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            </span>
+            <label class="sr-only" for="heroSearchInput">Search items by name, category or location</label>
+            <input id="heroSearchInput" name="search" type="search" placeholder="Search a wallet, phone, ID card, library..." autocomplete="off" />
+            <button class="btn" type="submit">Search</button>
+          </form>
+
+          <div class="hero-actions">
+            <a class="btn btn-light" href="browse.html">Browse items</a>
+            <a class="btn btn-light" href="report-lost.html">Report an item</a>
+          </div>
+
+          <div class="hero-meta">
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m5 13 4.5 4.5L19 7"/></svg>
+              Free for every student
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m5 13 4.5 4.5L19 7"/></svg>
+              Verified university accounts
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m5 13 4.5 4.5L19 7"/></svg>
+              Smart match alerts
+            </span>
+          </div>
+        </div>
+
+        <aside class="hero-visual" aria-label="Latest campus activity">
+          <div class="hero-visual-head">
+            <span>Latest on campus</span>
+            <span class="badge badge-found">Live</span>
+          </div>
+          <div id="heroVisualList" class="list-stack" style="gap: 12px">
+            <div class="skeleton" style="height: 72px"></div>
+            <div class="skeleton" style="height: 72px"></div>
+            <div class="skeleton" style="height: 72px"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Live statistics -->
+    <section class="container stats-float" aria-label="Portal statistics">
+      <div class="stats-grid">
+        <article class="stat-card">
+          <div class="stat-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></svg>
+          </div>
+          <div class="stat-value" id="statTotal" data-target="0">0</div>
+          <div class="stat-label">Items reported</div>
+        </article>
+        <article class="stat-card is-green">
+          <div class="stat-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.5 2.5L16 9.5"/></svg>
+          </div>
+          <div class="stat-value" id="statRecovered" data-target="0">0</div>
+          <div class="stat-label">Items recovered</div>
+        </article>
+        <article class="stat-card is-rose">
+          <div class="stat-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          </div>
+          <div class="stat-value" id="statLost" data-target="0">0</div>
+          <div class="stat-label">Active lost reports</div>
+        </article>
+        <article class="stat-card is-blue">
+          <div class="stat-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M7 20V9l5-5 5 5v11"/><path d="M10 20v-5h4v5"/></svg>
+          </div>
+          <div class="stat-value" id="statFound" data-target="0">0</div>
+          <div class="stat-label">Active found reports</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Recently reported -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Fresh listings</span>
+            <h2>Recently reported items</h2>
+            <p>The newest lost and found reports from across the campus. Recognise something? Open it and submit a claim.</p>
+          </div>
+          <a class="link-arrow" href="browse.html">
+            View all items
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16"/><path d="m14 6 6 6-6 6"/></svg>
+          </a>
+        </div>
+        <div class="items-grid" id="recentItems">
+          <div class="skeleton skeleton-card"></div>
+          <div class="skeleton skeleton-card"></div>
+          <div class="skeleton skeleton-card"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section" style="background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line)">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">How it works</span>
+            <h2>Four steps to get your belongings back</h2>
+            <p>A simple workflow designed for busy campus life - no paperwork, no queues.</p>
+          </div>
+        </div>
+        <div class="how-grid">
+          <article class="how-card reveal">
+            <div class="how-step"></div>
+            <h3>Report the item</h3>
+            <p>Describe what you lost or found, add the location and an optional photo. It takes less than a minute.</p>
+          </article>
+          <article class="how-card reveal">
+            <div class="how-step"></div>
+            <h3>Find matching items</h3>
+            <p>Our matching rules compare category, name, location and description keywords, then show you possible matches.</p>
+          </article>
+          <article class="how-card reveal">
+            <div class="how-step"></div>
+            <h3>Submit a claim</h3>
+            <p>Found your item in the listings? Submit a claim with details only the real owner would know.</p>
+          </article>
+          <article class="how-card reveal">
+            <div class="how-step"></div>
+            <h3>Recover your belongings</h3>
+            <p>The finder reviews the claim, approves it and the item is marked as recovered. Collect it and you are done.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section">
+      <div class="container">
+        <div class="cta-band reveal">
+          <div>
+            <h2>Found something on campus?</h2>
+            <p>Every found item you post gives a classmate their day back. It takes a minute and helps the whole community.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn" href="report-found.html">Report a found item</a>
+            <a class="btn btn-light" href="register.html">Create an account</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+  <script type="module" src="js/pages/home.js?v=1"></script>
+</body>
+</html>

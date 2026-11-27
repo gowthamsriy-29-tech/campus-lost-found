@@ -1,0 +1,26 @@
+{
+  "name": "campus-lost-found",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Campus Lost & Found Portal - Sai University | Web Technology and Internet Programming Individual Project",
+  "keywords": [
+    "lost-and-found",
+    "nodejs",
+    "express",
+    "mongodb",
+    "mongoose",
+    "university-project"
+  ],
+  "author": "Gowtham Sri Yenneti - Sai University",
+  "license": "MIT",
+  "scripts": {
+    "postinstall": "npm --prefix backend install",
+    "start": "npm --prefix backend start",
+    "dev": "npm --prefix backend run dev",
+    "seed": "npm --prefix backend run seed",
+    "test:api": "npm --prefix backend run test:api"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

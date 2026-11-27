@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Item details - Campus Lost &amp; Found</title>
+  <meta name="description" content="Full details of a lost or found item reported at Sai University, with the option to submit a claim." />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=1" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="nav-wrap" id="site-header"></header>
+
+  <main id="main">
+    <section class="section-tight" style="padding-top: 32px">
+      <div class="container">
+        <nav class="breadcrumb breadcrumb-light" aria-label="Breadcrumb" style="margin-bottom: 18px">
+          <a href="index.html">Home</a>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" width="13" height="13"><path d="m10 6 6 6-6 6"/></svg>
+          <a href="browse.html">Browse items</a>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" width="13" height="13"><path d="m10 6 6 6-6 6"/></svg>
+          <span id="breadcrumbTitle">Item details</span>
+        </nav>
+
+        <div id="detailRoot">
+          <div class="detail-layout">
+            <div class="skeleton" style="aspect-ratio: 4 / 3; border-radius: var(--radius-lg)"></div>
+            <div class="card card-pad">
+              <div class="skeleton skeleton-line" style="width: 40%"></div>
+              <div class="skeleton skeleton-line" style="width: 80%; height: 26px"></div>
+              <div class="skeleton skeleton-line"></div>
+              <div class="skeleton skeleton-line" style="width: 70%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Possible matches -->
+        <section id="matchesSection" class="mt-4 hidden">
+          <div class="section-head" style="margin-bottom: 18px">
+            <div>
+              <span class="eyebrow">Smart matching</span>
+              <h2 style="font-size: 1.35rem">Possible matches</h2>
+              <p>Items of the opposite type that look similar to this report.</p>
+            </div>
+          </div>
+          <div id="matchesList"></div>
+        </section>
+
+        <!-- Claims (owner / admin only) -->
+        <section id="claimsSection" class="mt-4 hidden">
+          <div class="section-head" style="margin-bottom: 18px">
+            <div>
+              <span class="eyebrow">Claims</span>
+              <h2 style="font-size: 1.35rem">Claims on this listing</h2>
+              <p>Only you and the portal administrators can see these claims.</p>
+            </div>
+            <button class="btn btn-outline" id="reviewClaimsBtn" type="button">Review claims</button>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+  <script type="module" src="js/pages/item-details.js?v=1"></script>
+</body>
+</html>

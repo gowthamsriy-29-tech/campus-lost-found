@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Log in - Campus Lost &amp; Found</title>
+  <meta name="description" content="Log in to the Sai University Campus Lost and Found portal to report items, claim your belongings and track recoveries." />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=1" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="nav-wrap" id="site-header"></header>
+
+  <main id="main" class="auth-wrap">
+    <div class="container">
+      <div class="auth-shell">
+        <aside class="auth-aside">
+          <a class="brand" href="index.html" style="color: #fff">
+            <span class="brand-mark">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5 13 13l-4.5 2.5L11 11z"/></svg>
+            </span>
+            <span>Campus <strong>Lost &amp; Found</strong></span>
+          </a>
+
+          <h2>Welcome back to campus</h2>
+          <p>Log in to manage your reports, review claims on items you found and track everything you have claimed.</p>
+
+          <div class="auth-points">
+            <div class="auth-point">
+              <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m5 13 4.5 4.5L19 7"/></svg></span>
+              <span>Your reports in one dashboard</span>
+            </div>
+            <div class="auth-point">
+              <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m5 13 4.5 4.5L19 7"/></svg></span>
+              <span>Review and approve claims on your found items</span>
+            </div>
+            <div class="auth-point">
+              <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m5 13 4.5 4.5L19 7"/></svg></span>
+              <span>Secure JWT sessions - log out any time</span>
+            </div>
+          </div>
+
+          <p class="aside-note">Demo accounts are printed by <code>npm run seed</code> in the backend terminal.</p>
+        </aside>
+
+        <div class="auth-form">
+          <h1>Log in</h1>
+          <p class="sub">Use the university email you registered with.</p>
+
+          <div id="formAlert"></div>
+
+          <form id="loginForm" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="email">University email <span class="req">*</span></label>
+                <input class="input" id="email" name="email" type="email" placeholder="you@saiuniversity.edu.in" autocomplete="email" required />
+                <span class="field-error" data-error-for="email"></span>
+              </div>
+
+              <div class="field">
+                <label for="password">Password <span class="req">*</span></label>
+                <div class="password-field">
+                  <input class="input" id="password" name="password" type="password" placeholder="Your password" autocomplete="current-password" required />
+                  <button class="password-toggle" type="button" data-toggle-password="password" aria-label="Show password">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                  </button>
+                </div>
+                <span class="field-error" data-error-for="password"></span>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button class="btn btn-block" id="loginBtn" type="submit">Log in</button>
+            </div>
+          </form>
+
+          <p class="auth-switch">New here? <a href="register.html">Create an account</a></p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+  <script type="module" src="js/pages/login.js?v=1"></script>
+</body>
+</html>

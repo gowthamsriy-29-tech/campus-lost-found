@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Browse items - Campus Lost &amp; Found</title>
+  <meta name="description" content="Search and filter every active lost and found listing at Sai University by keyword, category, location and listing type." />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=1" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="nav-wrap" id="site-header"></header>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m10 6 6 6-6 6"/></svg>
+          <span>Browse items</span>
+        </nav>
+        <h1>Browse lost &amp; found items</h1>
+        <p>Every active report on campus, searchable by keyword, category, location and listing type.</p>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="container" style="padding-top: 34px">
+        <!-- Filters -->
+        <form class="filters-card" id="filtersForm" role="search" aria-label="Filter listings">
+          <div class="filters-grid">
+            <div class="field search-field">
+              <label for="searchInput">Search</label>
+              <span class="search-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              </span>
+              <input class="input" id="searchInput" name="search" type="search" placeholder="Wallet, Samsung, library..." autocomplete="off" />
+            </div>
+
+            <div class="field">
+              <label for="categoryFilter">Category</label>
+              <select class="select" id="categoryFilter" name="category">
+                <option value="">All categories</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="locationFilter">Location</label>
+              <select class="select" id="locationFilter" name="location">
+                <option value="">All locations</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="typeFilter">Type</label>
+              <select class="select" id="typeFilter" name="type">
+                <option value="">Lost &amp; found</option>
+                <option value="lost">Lost only</option>
+                <option value="found">Found only</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="sortFilter">Sort by</label>
+              <select class="select" id="sortFilter" name="sort">
+                <option value="newest">Newest first</option>
+                <option value="oldest">Oldest first</option>
+                <option value="date">Item date</option>
+                <option value="name">Name (A-Z)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label>&nbsp;</label>
+              <button class="btn btn-outline" id="clearFilters" type="button">Clear</button>
+            </div>
+          </div>
+        </form>
+
+        <!-- Results -->
+        <div class="results-bar">
+          <p class="results-count" id="resultsCount">Loading listings...</p>
+          <div class="active-filters" id="activeFilters"></div>
+        </div>
+
+        <div class="items-grid" id="itemsGrid">
+          <div class="skeleton skeleton-card"></div>
+          <div class="skeleton skeleton-card"></div>
+          <div class="skeleton skeleton-card"></div>
+          <div class="skeleton skeleton-card"></div>
+          <div class="skeleton skeleton-card"></div>
+          <div class="skeleton skeleton-card"></div>
+        </div>
+
+        <nav class="pagination" id="pagination" aria-label="Pagination"></nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+  <script type="module" src="js/pages/browse.js?v=1"></script>
+</body>
+</html>

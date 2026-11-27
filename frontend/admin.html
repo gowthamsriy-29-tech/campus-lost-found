@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin panel - Campus Lost &amp; Found</title>
+  <meta name="description" content="Administrator dashboard for the Sai University Campus Lost and Found portal." />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=1" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="nav-wrap" id="site-header"></header>
+
+  <main id="main">
+    <section class="page-head" style="padding: 40px 0 76px">
+      <div class="container">
+        <div class="dash-head" style="margin-bottom: 0">
+          <div class="dash-user">
+            <span class="avatar avatar-lg" style="background: linear-gradient(135deg, #12a56a, #0b1437)" id="adminAvatar">AD</span>
+            <div>
+              <span class="badge badge-admin mb-2" style="margin-bottom: 8px">Administrator</span>
+              <h1 style="color: #fff">Platform administration</h1>
+              <p style="color: rgba(255, 255, 255, 0.78)" id="adminSubtitle">Live statistics from the database</p>
+            </div>
+          </div>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap">
+            <a class="btn btn-light" href="browse.html">View public site</a>
+            <button class="btn" id="refreshAdmin" type="button">Refresh data</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" style="margin-top: -52px; padding-bottom: 60px">
+      <!-- Statistics -->
+      <div class="stats-grid mb-3" id="adminStats">
+        <article class="stat-card"><div class="stat-value" id="statUsers">–</div><div class="stat-label">Registered users</div></article>
+        <article class="stat-card is-blue"><div class="stat-value" id="statItems">–</div><div class="stat-label">Total listings</div></article>
+        <article class="stat-card is-rose"><div class="stat-value" id="statPending">–</div><div class="stat-label">Pending claims</div></article>
+        <article class="stat-card is-green"><div class="stat-value" id="statRecovered">–</div><div class="stat-label">Recovered items</div></article>
+      </div>
+
+      <!-- Charts -->
+      <div class="chart-grid">
+        <div class="card chart-card">
+          <h3>Listings by category</h3>
+          <p>Distribution of every lost and found report</p>
+          <div class="bar-chart" id="categoryChart">
+            <div class="loading-block" style="padding: 20px"><span class="spinner spinner-dark"></span> Loading...</div>
+          </div>
+        </div>
+        <div class="card chart-card">
+          <h3>Claim activity</h3>
+          <p>Status of all submitted claims</p>
+          <div class="bar-chart" id="claimChart">
+            <div class="loading-block" style="padding: 20px"><span class="spinner spinner-dark"></span> Loading...</div>
+          </div>
+          <div class="divider"></div>
+          <h3 style="font-size: 0.95rem">Item status</h3>
+          <div class="bar-chart" id="statusChart"></div>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="flex-between mb-2">
+        <div class="tabs" role="tablist" aria-label="Admin sections">
+          <button class="tab is-active" role="tab" aria-selected="true" data-tab="items" type="button">Listings</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab="claims" type="button">Claims</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab="users" type="button">Users</button>
+        </div>
+      </div>
+
+      <!-- Listings -->
+      <div class="tab-panel is-active" id="panel-items" role="tabpanel">
+        <div class="table-wrap">
+          <div class="table-toolbar">
+            <h3>All listings</h3>
+            <div class="toolbar-filters">
+              <select class="select" id="itemStatusFilter" aria-label="Filter listings by status">
+                <option value="all">All statuses</option>
+                <option value="active">Active</option>
+                <option value="claimed">Claim pending</option>
+                <option value="recovered">Recovered</option>
+              </select>
+              <select class="select" id="itemTypeFilter" aria-label="Filter listings by type">
+                <option value="all">Lost &amp; found</option>
+                <option value="lost">Lost</option>
+                <option value="found">Found</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Item</th>
+                  <th>Reporter</th>
+                  <th>Category</th>
+                  <th>Location</th>
+                  <th>Status</th>
+                  <th>Date</th>
+                  <th style="text-align: right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="itemsTableBody">
+                <tr><td colspan="7"><div class="loading-block"><span class="spinner spinner-dark"></span> Loading listings...</div></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Claims -->
+      <div class="tab-panel" id="panel-claims" role="tabpanel">
+        <div class="table-wrap">
+          <div class="table-toolbar">
+            <h3>All claims</h3>
+            <div class="toolbar-filters">
+              <select class="select" id="claimStatusFilter" aria-label="Filter claims by status">
+                <option value="all">All statuses</option>
+                <option value="pending">Pending</option>
+                <option value="approved">Approved</option>
+                <option value="rejected">Rejected</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Item</th>
+                  <th>Claimant</th>
+                  <th>Explanation</th>
+                  <th>Status</th>
+                  <th>Submitted</th>
+                  <th style="text-align: right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="claimsTableBody">
+                <tr><td colspan="6"><div class="loading-block"><span class="spinner spinner-dark"></span> Loading claims...</div></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Users -->
+      <div class="tab-panel" id="panel-users" role="tabpanel">
+        <div class="table-wrap">
+          <div class="table-toolbar">
+            <h3>Registered users</h3>
+            <div class="toolbar-filters">
+              <input class="input" id="userSearch" type="search" placeholder="Search name, email or ID" aria-label="Search users" />
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>University email</th>
+                  <th>Student ID</th>
+                  <th>Role</th>
+                  <th>Reports</th>
+                  <th>Joined</th>
+                </tr>
+              </thead>
+              <tbody id="usersTableBody">
+                <tr><td colspan="6"><div class="loading-block"><span class="spinner spinner-dark"></span> Loading users...</div></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+  <script type="module" src="js/pages/admin.js?v=1"></script>
+</body>
+</html>

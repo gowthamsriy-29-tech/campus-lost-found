@@ -1,0 +1,42 @@
+# Render Blueprint - https://render.com/docs/blueprint-spec
+# Deploy: Render Dashboard -> New -> Blueprint -> pick this repository -> Apply.
+# Render installs the dependencies, runs `npm start` and serves the API *and*
+# the frontend from the same URL (Express serves ../frontend as static files).
+
+services:
+  - type: web
+    name: campus-lost-found
+    runtime: node
+    plan: free
+    region: singapore
+    branch: main
+    autoDeployTrigger: commit
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+
+      # Signed automatically by Render - never commit a real secret.
+      - key: JWT_SECRET
+        generateValue: true
+
+      - key: JWT_EXPIRES_IN
+        value: 7d
+
+      # MongoDB Atlas connection string (asked for when you create the Blueprint).
+      # Example: mongodb+srv://user:pass@cluster0.xxxxx.mongodb.net/campus_lost_found
+      - key: MONGO_URI
+        sync: false
+
+      - key: UNIVERSITY_EMAIL_DOMAIN
+        value: saiuniversity.edu.in
+
+      # RENDER_EXTERNAL_URL is added automatically by Render, so this can stay
+      # empty. Add your custom domain here if you attach one.
+      - key: CLIENT_ORIGIN
+        sync: false
+
+      - key: MAX_UPLOAD_MB
+        value: "5"
