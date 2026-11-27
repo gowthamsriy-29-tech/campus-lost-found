@@ -49,6 +49,10 @@ const config = {
 
   maxUploadMb: Number(process.env.MAX_UPLOAD_MB) || 5,
 
+  // When true, an empty database is filled with the demo data on first boot.
+  // Useful on hosts that have no shell (Render free plan).
+  autoSeed: String(process.env.AUTO_SEED || '').toLowerCase() === 'true',
+
   seed: {
     adminName: process.env.SEED_ADMIN_NAME || 'Portal Administrator',
     adminEmail: process.env.SEED_ADMIN_EMAIL || 'admin@saiuniversity.edu.in',

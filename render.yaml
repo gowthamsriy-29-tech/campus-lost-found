@@ -40,3 +40,9 @@ services:
 
       - key: MAX_UPLOAD_MB
         value: "5"
+
+      # Fills the database with the 12 demo items + 4 demo accounts on the very
+      # first boot, but only when the items collection is empty. Nothing is ever
+      # deleted, so it is safe to leave on.
+      - key: AUTO_SEED
+        value: "true"

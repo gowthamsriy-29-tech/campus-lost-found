@@ -82,9 +82,30 @@ app.use(notFound); // unknown page
 app.use(errorHandler); // single JSON error handler
 
 /* --------------------------------- startup -------------------------------- */
+/**
+ * When AUTO_SEED=true, fill an empty database with the demo data.
+ * Nothing is ever deleted: it only runs when the items collection is empty.
+ */
+const autoSeedIfEmpty = async () => {
+  if (!config.autoSeed) return;
+
+  const Item = require('./models/Item');
+  const existing = await Item.countDocuments();
+
+  if (existing > 0) {
+    console.log(`[seed] AUTO_SEED is on but the database already has ${existing} items - skipping.`);
+    return;
+  }
+
+  const { seedDatabase } = require('./seed');
+  console.log('[seed] AUTO_SEED is on and the database is empty - loading demo data...');
+  await seedDatabase();
+};
+
 const startServer = async () => {
   try {
     await connectDB();
+    await autoSeedIfEmpty();
 
     const server = app.listen(config.port, () => {
       console.log('');

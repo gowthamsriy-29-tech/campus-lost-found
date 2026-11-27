@@ -9,7 +9,11 @@
  *   - 12 lost / found reports with generated placeholder images
  *   - 3 claims (pending, approved, rejected) so every status is visible
  *
- * WARNING: this script CLEARS the users, items and claims collections first.
+ * The same function is exported for the server: when AUTO_SEED=true and the
+ * items collection is empty, the app seeds itself on first boot (so a free host
+ * with no shell can still show a populated demo).
+ *
+ * WARNING: running this CLI CLEARS the users, items and claims collections first.
  */
 const fs = require('fs');
 const path = require('path');
@@ -261,9 +265,12 @@ const CLAIMS = [
 ];
 
 /* --------------------------------- seeding -------------------------------- */
-const seed = async () => {
-  await connectDB();
-
+/**
+ * Populate the database with demo data. Assumes an open Mongoose connection.
+ * Used by the CLI below and by the server when AUTO_SEED=true and the
+ * items collection is empty (handy on hosts without a shell).
+ */
+const seedDatabase = async () => {
   console.log('[seed] Clearing users, items and claims...');
   await Promise.all([Claim.deleteMany({}), Item.deleteMany({}), User.deleteMany({})]);
 
@@ -354,12 +361,25 @@ const seed = async () => {
   console.log(`  Student : ${STUDENTS[1].email} / ${config.seed.studentPassword}`);
   console.log('');
 
-  await mongoose.disconnect();
-  process.exit(0);
+  return { userCount, itemCount, claimCount };
 };
 
-seed().catch(async (error) => {
-  console.error('[seed] Failed:', error.message);
-  await mongoose.disconnect();
-  process.exit(1);
-});
+// ---------------------------------------------------------------------------
+// CLI entry point:  npm run seed
+// ---------------------------------------------------------------------------
+if (require.main === module) {
+  (async () => {
+    try {
+      await connectDB();
+      await seedDatabase();
+      await mongoose.disconnect();
+      process.exit(0);
+    } catch (error) {
+      console.error('[seed] Failed:', error.message);
+      await mongoose.disconnect();
+      process.exit(1);
+    }
+  })();
+}
+
+module.exports = { seedDatabase };
